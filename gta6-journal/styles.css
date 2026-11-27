@@ -86,9 +86,9 @@ footer p { margin: 6px 0; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2a1844; border: 1px solid var(--pink); color: var(--text); padding: 10px 16px; border-radius: 99px; font-size: .92em; z-index: 9; max-width: 92vw; text-align: center; }
 @media (max-width: 560px) { .brand h1 { font-size: 1.25em; } .tab { min-width: 44%; } .map-card { padding: 0; } .map-wrap { border-radius: 0; border-left: 0; border-right: 0; } .map-card h2, .map-note, .map-legend, .section-key, .map-unlock-note, .map-credit { padding-left: 16px; padding-right: 16px; } }
 
-.sketch { margin: 10px 0 2px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0a2036; cursor: zoom-in; }
-.sketch svg { display: block; width: 100%; height: auto; }
-.sketch-cap { margin: 0; padding: 4px 10px 6px; font-size: .72em; color: var(--muted); }
+.map-crop { margin: 10px 0 2px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0a2036; cursor: zoom-in; }
+.map-crop img { display: block; width: 100%; height: auto; }
+.map-crop-cap { margin: 0; padding: 4px 10px 6px; font-size: .72em; color: var(--muted); }
 
 .spot-photo { margin: 10px 0 2px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0a2036; cursor: zoom-in; }
 .spot-photo img { display: block; width: 100%; height: auto; }
@@ -100,7 +100,8 @@ footer p { margin: 6px 0; }
 .zoom-bar #zoomClose { margin-left: auto; background: var(--pink); border-color: var(--pink); color: #fff; font-weight: 700; }
 .zoom-stage { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; position: relative; }
 .zoom-content { width: min(1000px, 96vw); flex: 0 0 auto; will-change: transform; }
-.zoom-content.sketch { width: min(560px, 96vw); }
+.zoom-content.map-crop { width: min(720px, 96vw); }
+.zoom-content.map-crop img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .zoom-content.photo { width: min(720px, 96vw); }
 .zoom-content.photo img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .zoom-content svg { display: block; width: 100%; height: auto; }

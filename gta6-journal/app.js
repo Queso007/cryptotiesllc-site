@@ -58,8 +58,8 @@
   // The map is the main screen. Only sections the user can open get pins:
   // Secret Places (free) always, and a paid section's pins appear only
   // once that section is unlocked. Locked pins are never added to the map
-  // at all — no dot, no ring, no unlock prompt from the map. 43 dots for
-  // 42 entries when everything is unlocked (loot-15 has two locations).
+  // at all — no dot, no ring, no unlock prompt from the map. 65 dots for
+  // 64 entries when everything is unlocked (loot-15 has two locations).
   var leafletMap = null;
   var leafletMarkers = {}; // entry id -> [marker, ...]
   var leafletPinKeys = {}; // pin id (GTA6_PINS id) -> marker
@@ -160,17 +160,17 @@
     var badge = e.verified
       ? '<span class="badge verified">✓ Verified — 2+ guides agree</span>'
       : '<span class="badge single">⚠ Single source — unconfirmed</span>';
-    var sketch = (window.GTA6_SKETCHES || {})[e.id] || '';
-    var photo = '<div class="spot-photo"><img src="spot-photos/' + e.id + '.jpg" alt="Photo-style image: ' + esc(e.name) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'">' +
-      '<p class="spot-photo-cap">Photo-style image — original art, not an in-game screenshot · tap to zoom</p></div>';
+    var crop = (window.GTA6_MAPCROPS || {})[e.id] || '';
+    var photo = '<div class="spot-photo"><img src="spot-photos/' + e.id + '.jpg" alt="Real map close-up: ' + esc(e.name) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'">' +
+      '<p class="spot-photo-cap">Real map close-up — GTA VI Mapping Community (CC BY 4.0) · tap to zoom</p></div>';
     return '<article class="entry' + (isFound ? ' found' : '') + '" id="' + idAttr + '">' +
       '<div class="entry-top"><input type="checkbox" class="entry-check" data-id="' + e.id + '"' + (isFound ? ' checked' : '') + ' aria-label="Mark found">' +
       '<div><h3>' + (i + 1) + '. ' + esc(e.name) + '</h3>' +
       '<div class="area">' + esc(e.area) + '</div>' +
       (e.note ? '<p class="entry-note warn">⚠ ' + esc(e.note) + '</p>' : '') +
       photo +
-      (sketch ? '<div class="sketch">' + sketch +
-        '<p class="sketch-cap">Sketch — schematic, not to scale · tap to zoom</p></div>' : '') +
+      (crop ? '<div class="map-crop"><img src="' + crop + '" alt="Map showing where ' + esc(e.name) + ' is" loading="lazy">' +
+        '<p class="map-crop-cap">Map — GTA VI Mapping Community (CC BY 4.0) · tap to zoom</p></div>' : '') +
       '<p><b>Where:</b> ' + esc(e.location) + '</p>' +
       '<p><b>How to get it:</b> ' + esc(e.how) + '</p>' + badge + '</div></div></article>';
   }
@@ -338,7 +338,7 @@
     });
   }
 
-  // ---- full-screen zoom viewer for the main map and per-entry sketches ----
+  // ---- full-screen zoom viewer for the main map and per-entry map crops ----
   var zoomOverlay = document.getElementById('zoomOverlay');
   var zoomStage = document.getElementById('zoomStage');
   var zoomContent = null;
@@ -430,12 +430,12 @@
     }
     zoomStage.addEventListener('pointerup', zEnd);
     zoomStage.addEventListener('pointercancel', zEnd);
-    // Tap any entry sketch or spot photo to zoom it (list view or sheet).
+    // Tap any entry map crop or spot photo to zoom it (list view or sheet).
     function zoomTargetClick(ev) {
-      var sk = ev.target.closest ? ev.target.closest('.sketch') : null;
-      if (sk) {
-        var svg = sk.querySelector('svg');
-        if (svg) zOpen(svg.outerHTML, 'sketch');
+      var mc = ev.target.closest ? ev.target.closest('.map-crop') : null;
+      if (mc) {
+        var cimg = mc.querySelector('img');
+        if (cimg) zOpen('<img src="' + cimg.getAttribute('src') + '" alt="">', 'map-crop');
         return;
       }
       var ph = ev.target.closest ? ev.target.closest('.spot-photo') : null;
