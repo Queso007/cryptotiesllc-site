@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PDF Toolkit — Merge, Split, Rotate, Edit &amp; Scan PDFs</title>
+<meta name="description" content="Merge, split, rotate, delete and reorder PDF pages — and scan documents with your camera. All on-device. Your files never leave your phone.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span class="logo-mark" aria-hidden="true">📄</span>
+    <div class="brand-text">
+      <strong>PDF Toolkit</strong>
+      <small>Merge · Split · Rotate · Edit · Scan</small>
+    </div>
+  </div>
+  <button id="proBtn" class="pro-btn" type="button">⭐ Go Pro · $4.99/mo</button>
+</header>
+
+<nav class="tabs" aria-label="Main navigation">
+  <button type="button" class="tab active" data-view="merge">🔗<span>Merge</span></button>
+  <button type="button" class="tab" data-view="split">✂️<span>Split</span></button>
+  <button type="button" class="tab" data-view="edit">✏️<span>Edit</span></button>
+  <button type="button" class="tab" data-view="scan">📷<span>Scan</span></button>
+  <button type="button" class="tab" data-view="plan">⭐<span>Plan</span></button>
+</nav>
+
+<main id="main">
+  <div class="privacy-note">🔒 <strong>Private by design.</strong> Every tool runs 100% on your device. Your PDFs and scans are never uploaded anywhere.</div>
+
+  <!-- MERGE -->
+  <section id="view-merge" class="view active" aria-label="Merge PDFs">
+    <h2 class="section-title">Merge PDFs</h2>
+    <p class="muted">Combine several PDFs into one. Drag to change the order — the top file comes first.</p>
+    <div class="file-drop" id="mergeDrop" role="button" tabindex="0" aria-label="Add PDF files to merge">
+      <strong>＋ Add PDF files</strong>
+      Tap to choose, or drag files here
+      <input type="file" id="mergeFiles" accept="application/pdf,.pdf" multiple hidden>
+    </div>
+    <div id="mergeList" class="file-list"></div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary btn-lg" id="mergeRunBtn" disabled>Merge into one PDF</button>
+    </div>
+    <p class="muted small">Output: a single PDF with all pages in the order shown above.</p>
+  </section>
+
+  <!-- SPLIT -->
+  <section id="view-split" class="view" aria-label="Split PDF">
+    <h2 class="section-title">Split PDF</h2>
+    <p class="muted">Pull pages out of one PDF into separate files.</p>
+    <div class="file-drop" id="splitDrop" role="button" tabindex="0" aria-label="Choose a PDF to split">
+      <strong>＋ Choose a PDF</strong>
+      <span id="splitFileName">Tap to pick a file</span>
+      <input type="file" id="splitFile" accept="application/pdf,.pdf" hidden>
+    </div>
+    <div id="splitInfo"></div>
+    <div id="splitControls" hidden>
+      <label>Page ranges <span class="muted">(e.g. 1-3, 4-6 or 1, 3, 5)</span>
+        <input type="text" id="splitRanges" placeholder="1-3, 4-6" autocomplete="off">
+      </label>
+      <label>Output
+        <select id="splitMode">
+          <option value="separate">One file per range</option>
+          <option value="single">One file with all selected pages</option>
+        </select>
+      </label>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-lg" id="splitRunBtn">Split PDF</button>
+      </div>
+      <p class="muted small">Ranges are inclusive. Page numbers start at 1. Example: a 10-page PDF with ranges <strong>1-3, 4-6</strong> makes two files.</p>
+    </div>
+  </section>
+
+  <!-- EDIT (delete / rotate / reorder) -->
+  <section id="view-edit" class="view" aria-label="Edit PDF pages">
+    <h2 class="section-title">Edit pages</h2>
+    <p class="muted">Delete, rotate and reorder pages in a single PDF.</p>
+    <div class="file-drop" id="editDrop" role="button" tabindex="0" aria-label="Choose a PDF to edit">
+      <strong>＋ Choose a PDF</strong>
+      <span id="editFileName">Tap to pick a file</span>
+      <input type="file" id="editFile" accept="application/pdf,.pdf" hidden>
+    </div>
+    <div id="editControls" hidden>
+      <div class="toolbar-row">
+        <button type="button" class="btn btn-secondary" id="editRotateBtn">↻ Rotate selected 90°</button>
+        <button type="button" class="btn btn-danger" id="editDeleteBtn">✕ Delete selected</button>
+      </div>
+      <label class="select-all-row"><input type="checkbox" id="editSelectAll"> Select all pages</label>
+      <div id="editList" class="page-list"></div>
+      <p class="muted small">Tip: drag a page by its handle (☰) or use the ↑ ↓ buttons to reorder.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-lg" id="editRunBtn">Save edited PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCAN -->
+  <section id="view-scan" class="view" aria-label="Scan documents">
+    <h2 class="section-title">Scan to PDF</h2>
+    <p class="muted">Photograph pages with your camera — or pick existing photos. Each photo becomes a page in your PDF.</p>
+    <div class="scan-video-wrap" id="scanVideoWrap" hidden>
+      <video id="scanVideo" playsinline autoplay muted></video>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="scanStartBtn">📷 Open camera</button>
+      <button type="button" class="btn btn-accent" id="scanCaptureBtn" hidden>📸 Capture page</button>
+      <button type="button" class="btn btn-secondary" id="scanStopBtn" hidden>Close camera</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="scanUploadBtn">🖼️ Add photos from device</button>
+      <input type="file" id="scanFiles" accept="image/*" multiple hidden>
+    </div>
+    <h3>Captured pages (<span id="scanCount">0</span>)</h3>
+    <div id="scanGrid" class="scan-grid"></div>
+    <div id="scanEmpty" class="empty">No pages yet.<br>Open the camera or add photos to start scanning.</div>
+    <div class="btn-row" id="scanActions" hidden>
+      <button type="button" class="btn btn-primary btn-lg" id="scanSaveBtn">Save as PDF</button>
+    </div>
+    <p class="muted small">Photos are turned into a PDF on this device only. Rear camera is used when available.</p>
+  </section>
+
+  <!-- PLAN -->
+  <section id="view-plan" class="view" aria-label="Your plan">
+    <h2 class="section-title">Your plan</h2>
+    <div class="card plan-card">
+      <div style="flex:1;min-width:200px">
+        <strong id="planName">Free plan</strong>
+        <p id="planUsage" class="muted" style="margin:6px 0 0">0 of 3 free operations used this month.</p>
+        <div class="usage-bar" id="usageBar"><div style="width:0%"></div></div>
+      </div>
+      <button type="button" class="btn btn-accent" id="planUpgradeBtn">Go Pro — $4.99/mo</button>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">What counts as an operation?</h3>
+      <p class="muted">One completed job = one saved PDF. Merging, splitting, editing or scanning — each time you save a finished PDF, it counts as one operation. Free plan: 3 operations per month, then it resets on the 1st.</p>
+      <h3>Why PDF Toolkit?</h3>
+      <p class="muted">No account. No uploads. No ads. Your files never leave this device — everything is processed right here on your phone.</p>
+    </div>
+    <p class="muted center small">PDF Toolkit v1 · Built by Crypto Ties LLC</p>
+  </section>
+</main>
+
+<!-- PRO MODAL -->
+<div id="proModal" class="modal" hidden>
+  <div class="modal-card">
+    <h3>⭐ PDF Toolkit Pro — $4.99/month</h3>
+    <p class="muted">You're on the Free plan: <strong id="proUsageText">0 of 3 operations</strong> used this month.</p>
+    <ul class="pro-list">
+      <li>✅ <strong>Unlimited</strong> merges, splits, edits &amp; scans — no monthly cap</li>
+      <li>✅ No limits, ever — big files welcome</li>
+      <li>✅ Priority support</li>
+    </ul>
+    <p class="muted small">Free plan: 3 operations per month. Pro is $4.99/month, cancel anytime. Pro is unlocked through Google Play in the Android app.</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-accent btn-lg" id="proCheckoutBtn">Get Pro in the Play app — $4.99/mo</button>
+      <button type="button" class="btn btn-ghost" data-close-modal>Not now</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirmModal" class="modal" hidden>
+  <div class="modal-card">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmText" class="muted"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-danger" id="confirmYes">Yes, do it</button>
+      <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
