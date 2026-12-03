@@ -232,6 +232,11 @@ function openProModal() {
   $('#proModal').hidden = false;
 }
 function onUpgradeClick() {
+  // In the Android wrapper, launch the Google Play purchase flow.
+  if (window.PdfToolsBilling && window.PdfToolsBilling.purchasePro) {
+    window.PdfToolsBilling.purchasePro();
+    return;
+  }
   // Web v1 has no checkout: Pro is sold through Google Play Billing
   // in the Android app (product pdftools_pro). The wrapper calls
   // window.setProUnlocked(true) after a successful purchase.
