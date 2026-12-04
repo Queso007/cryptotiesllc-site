@@ -66,15 +66,7 @@ function load() {
 /* ---------------- sample data (first run) ---------------- */
 function seed() {
   state = defaultState();
-  state.profile = {
-    businessName: 'Rivera Plumbing & Heating',
-    ownerName: 'Jose Rivera',
-    phone: '(570) 555-0148',
-    email: 'jose@riveraplumbing.com',
-    address: '53 Reliance Dr\nWilkes-Barre, PA 18702',
-    logo: '', taxRate: 6, dueDays: 14,
-    paymentTerms: 'Payment due within 14 days of invoice date.\nThank you for your business!'
-  };
+  // Business profile stays blank — the user fills in their own details.
   state.clients = [
     { id: uid(), name: 'Maria Gonzalez', phone: '(570) 555-0112', email: 'maria.g@email.com', address: '212 Carey Ave\nWilkes-Barre, PA 18702', sample: true },
     { id: uid(), name: 'James Carter — Carter Property Mgmt', phone: '(570) 555-0187', email: 'jcarter@propertymgmt.com', address: '88 S Main St\nWilkes-Barre, PA 18701', sample: true }
