@@ -58,8 +58,8 @@
   // The map is the main screen. Only sections the user can open get pins:
   // Secret Places (free) always, and a paid section's pins appear only
   // once that section is unlocked. Locked pins are never added to the map
-  // at all — no dot, no ring, no unlock prompt from the map. 65 dots for
-  // 64 entries when everything is unlocked (loot-15 has two locations).
+  // at all — no dot, no ring, no unlock prompt from the map. 92 dots for
+  // 91 entries when everything is unlocked (loot-15 has two locations).
   var leafletMap = null;
   var leafletMarkers = {}; // entry id -> [marker, ...]
   var leafletPinKeys = {}; // pin id (GTA6_PINS id) -> marker
